@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — AI Barrier</title>
+  <style>
+    :root {
+      --bg: #f5f4f0;
+      --surface: #ffffff;
+      --ink: #141619;
+      --muted: #5b606a;
+      --border: #e2dfd7;
+      --accent: #0e9f6e;
+      --accent-soft: #d1fae5;
+      --cobalt: #1d4ed8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1114;
+        --surface: #171a1f;
+        --ink: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #2b313b;
+        --accent: #34d399;
+        --accent-soft: #064e3b;
+        --cobalt: #60a5fa;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 18px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+    p, li {
+      color: var(--muted);
+      font-size: 15px;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 0;
+    }
+    li { margin-bottom: 6px; }
+    strong { color: var(--ink); }
+    a { color: var(--cobalt); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .summary-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="badge">100% ON-DEVICE · ZERO DATA COLLECTION</span>
+    <h1>Privacy Policy for AI Barrier</h1>
+    <div class="meta">
+      App ID: <strong>com.aibarrier.app</strong> &middot; Effective Date: December 16, 2026
+    </div>
+
+    <div class="summary-box">
+      <strong>Short Summary:</strong> AI Barrier does <strong>not</strong> collect, store, sell, or transmit any personal data or screen content. The app has <strong>no user accounts or login</strong>, includes <strong>no ads or analytics SDKs</strong>, and does <strong>not even request Internet permission</strong>. All AI content detection happens strictly on your device.
+    </div>
+
+    <h2>1. Information We Collect</h2>
+    <p>
+      <strong>We do not collect any personal information or usage data.</strong> AI Barrier operates entirely offline on your Android device. We do not operate any backend servers, cloud databases, telemetry pipelines, crash trackers, or advertising networks.
+    </p>
+
+    <h2>2. AccessibilityService API Disclosure</h2>
+    <p>
+      AI Barrier uses Android's <strong>AccessibilityService API</strong> solely to provide its core content-filtering functionality when explicitly enabled by the user:
+    </p>
+    <ul>
+      <li><strong>What is inspected:</strong> Visible text labels, AI disclosures, captions, and accessibility descriptions inside the specific apps you choose to monitor (Facebook, TikTok, Instagram, and Chrome). Editable text input fields (such as search bars, messages, or password fields) are intentionally ignored.</li>
+      <li><strong>Why it is used:</strong> To identify AI-labeled or AI-edited content, display a local mask or warning banner over matched posts, and optionally perform an automatic swipe gesture past flagged TikTok videos when enabled by you.</li>
+      <li><strong>How it is handled:</strong> All text analysis runs transiently in your device's volatile memory (RAM) and is discarded immediately. Nothing read through the AccessibilityService API is ever saved to disk, logged, or transmitted off your device.</li>
+    </ul>
+
+    <h2>3. Optional Visual OCR Scanner (MediaProjection &amp; On-Device ML Kit)</h2>
+    <p>
+      If you explicitly start the optional <strong>Visual OCR Scanner</strong> and approve Android's system screen-capture dialog, AI Barrier captures temporary downscaled frames strictly while you are viewing a monitored app:
+    </p>
+    <ul>
+      <li>Frames are analyzed exclusively on-device using offline Google ML Kit Text Recognition and local pixel heuristics to detect burned-in AI watermarks, edited video subtitles, or visual AI indicators.</li>
+      <li>Each captured frame bitmap is recycled and discarded immediately after inspection. No screenshots or video recordings are ever saved or transmitted.</li>
+      <li>You can stop the Visual OCR Scanner at any time from inside the app or from the persistent notification.</li>
+    </ul>
+
+    <h2>4. Optional Camera &amp; Photo AI Poster Scanner</h2>
+    <p>
+      If you choose to inspect a physical poster or image using the <strong>Camera AI Scanner</strong> or gallery picker:
+    </p>
+    <ul>
+      <li>AI Barrier invokes Android's system camera app or system photo picker only when you tap the scan button (the app does not request background camera permissions).</li>
+      <li>Any temporary camera capture file stored in the app's private cache is analyzed strictly on-device (offline OCR, header metadata check, and local visual forensics) and deleted immediately once analysis finishes.</li>
+      <li>No photos or analysis results are ever uploaded, logged, or shared.</li>
+    </ul>
+
+    <h2>5. Data Stored Locally on Your Device</h2>
+    <p>
+      AI Barrier does not have user accounts or login. The only information stored locally in Android's private app storage (<code>SharedPreferences</code>) is your own configuration:
+    </p>
+    <ul>
+      <li>Selected app language</li>
+      <li>Active AI filter category toggles and monitored apps list</li>
+      <li>Custom blocked words/hashtags you manually enter</li>
+      <li>Local counts of blocked AI posts per platform (resettable at any time inside the app)</li>
+    </ul>
+    <p>
+      You can delete all locally stored preferences at any time by clearing the app's storage in Android Settings or uninstalling AI Barrier.
+    </p>
+
+    <h2>6. Third-Party Services &amp; Data Sharing</h2>
+    <p>
+      Because AI Barrier does not collect data and does not request the <code>INTERNET</code> permission, <strong>no data is shared with any third party</strong>.
+    </p>
+
+    <h2>7. Children's Privacy</h2>
+    <p>
+      AI Barrier does not knowingly collect personal information from anyone, including children under the age of 13 (or the applicable age of digital consent in your country).
+    </p>
+
+    <h2>8. Disclaimer</h2>
+    <p>
+      AI Barrier uses on-device keyword rules, OCR, and visual heuristics to help users filter AI-generated and AI-edited content. Automated detection cannot guarantee 100% accuracy; users always retain full control via the "View anyway" action and per-category filter switches.
+    </p>
+
+    <h2>9. Changes to This Policy</h2>
+    <p>
+      If future versions of AI Barrier introduce features that change how information is handled, this Privacy Policy will be updated accordingly with a revised effective date.
+    </p>
+
+    <h2>10. Contact Us</h2>
+    <p>
+      If you have any questions about this Privacy Policy or AI Barrier, please contact the developer at:
+      <br />
+      <a href="mailto:arthurmarcu@gmail.com"><strong>arthurmarcu@gmail.com</strong></a>
+    </p>
+  </main>
+</body>
+</html>
